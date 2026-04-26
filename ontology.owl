@@ -1,0 +1,896 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/medical-device-safety-ontology#"
+     xml:base="http://www.semanticweb.org/medical-device-safety-ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:medical-device-safety-ontology="http://www.semanticweb.org/medical-device-safety-ontology#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/medical-device-safety-ontology">
+        <rdfs:comment>Author: Álvaro Cuevas</rdfs:comment>
+        <rdfs:comment>This ontology seeks to capture knowledge about the safety of medical devices, relating it between manufacturers, risks detected, incidents that occurred and the actions taken to correct them.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:comment>Connects a field safety corrective action to the specific incident that triggered the safety intervention.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Links an incident to the specific hazard or risk identified during the event analysis.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Links a device to specific risks that are known to be associated with its intended purpose or design.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+        <rdfs:comment>Links a medical device to its legal organization responsible for its design and manufacturing.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:comment>Indicates the corrective or preventive safety action taken as a response to a device incident.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Identifies the specific medical device associated with a reported safety incident.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Relates a manufacturing organization to the specific medical devices it produces.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+        <rdfs:comment>Connects an incident report to the manufacturer that officially notified the competent authority.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment>Describes the relationship where a safety action aims to eliminate or reduce the impact of a specific risk.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Relates a potential risk to the category of medical devices it typically affects (e.g., active implants).</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Contains the official reference code provided by the EUDAMED database for incidents or safety actions.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasModelName -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The commercial or brand name used by the manufacturer to identify the specific device model.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasReportDate -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasReportDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>Records the calendar date when the incident was officially reported to the regulatory system.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Captures the level of impact or harm associated with a specific risk (e.g., Critical, Serious, Moderate).</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#hasUID -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Stores the Unique Device Identifier (UDI-DI) for precise identification and traceability in the supply chain.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents a medical device whose operation depends on a source of electrical energy or other power (excluding direct human or gravity force), including software as a medical device.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents a surgically placed medical device that incorporates electrical, mechanical, or electronic components (e.g., pacemaker, neurostimulator) and requires external or internal power to operate.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for chemical, biological, or particulate contamination of a device or its components, affecting safety or performance.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for unauthorized access, data breach, malware, or malicious manipulation of a connected medical device’s software or data.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for incorrect, delayed, or missed diagnosis due to device inaccuracy, misinterpretation of results, or operator error.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#FSCA -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Represents a predefined class of field actions taken by a manufacturer to reduce or eliminate safety risks associated with a medical device, including recall, software patch, hardware modification, or user notification.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents a medical device intended to be fully or partially introduced into the human body, where it relies on electrical energy or power source (not gravity or manual force) to perform its intended function.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents any medical device intended to be placed inside the human body for more than 30 days, either passively or actively, and not intended to be removed after use.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:comment>Describes a corrective action performed directly on a medical device.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents a medical device, reagent, or system intended for the examination of specimens derived from the human body (e.g., blood, tissue) to provide information for diagnosis, monitoring, or screening, outside the living body.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#Incident -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Incident">
+        <rdfs:comment>Represents any event, deviation, or anomaly associated with the use of a medical device or clinical process that has the potential to affect patient safety, regardless of whether harm actually occurred.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for microbial or viral contamination leading to infection, associated with reusable or single-use devices.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the likelihood and expected severity of physical harm to a patient, user, or bystander resulting from device use or failure.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for electromagnetic or physical interaction between devices or external sources to disrupt normal device operation.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the probability and potential severity of a device failing to perform as intended, including degraded performance, intermittent operation, or complete failure.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">
+        <rdfs:comment>Represents the legal entity responsible for the design, production, labeling, and post-market surveillance of a medical device, including obligations for reporting incidents and initiating corrective actions.</rdfs:comment>
+        <rdfs:seeAlso>https://dbpedia.org/page/Manufacturing</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for adverse reactions, toxicity, degradation, or mechanical failure due to materials used in device construction (e.g., latex, leachables, implant alloys).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Represents any instrument, apparatus, implant, software, or similar article intended for medical purposes, used for diagnosis, prevention, monitoring, treatment, or alleviation of disease or injury, and which does not achieve its primary intended action by pharmacological means.</rdfs:comment>
+        <rdfs:seeAlso>https://dbpedia.org/page/Medical_device</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"/>
+        <rdfs:comment>Describes a situation where an error or device malfunction occurred but was detected and corrected before reaching the patient, resulting in no actual harm.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for unintended or excessive ionizing or non-ionizing radiation exposure from diagnostic or therapeutic devices.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#Recall -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Recall">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:comment>Indicates the formal removal or return of a medical product due to safety concerns or regulatory non-compliance.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#Risk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Risk">
+        <rdfs:comment>Represents the combination of the probability of occurrence of a hazard-related harm and the severity of that harm, associated with the use of a medical device or clinical procedure.</rdfs:comment>
+        <rdfs:seeAlso>https://dbpedia.org/page/Risk</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:comment>Represents a critical notification about a potential or confirmed hazard associated with a medical device or clinical procedure.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents an in vitro diagnostic device intended for use by laypersons at home or in non-laboratory settings, without professional supervision, for direct personal health decisions.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>Represents an event involving a medical device that directly led or could have led to death, serious deterioration in health, or life-threatening intervention, requiring mandatory reporting.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+        <rdfs:comment>Represents a medical device intended for use on a single patient during a single procedure and then discarded, without reprocessing or reuse.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        <rdfs:comment>Represents the potential for software defects (e.g., logic errors, data corruption, user interface failures) to cause device malfunction or patient harm.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#UserNotice -->
+
+
+    <owl:Class rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+        <rdfs:comment>Refers to a documented communication issued to end users about safety risks or usage updates.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DEV-001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DEV-001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice"/>
+        <hasManufacturer rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001"/>
+        <hasModelName>HeartMate 3 LVAD</hasModelName>
+        <hasUID>(01)00380740009095</hasUID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DEV-002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DEV-002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001"/>
+        <hasModelName>Micra AV Transcatheter Pacing System</hasModelName>
+        <hasUID>(01)00380740009112</hasUID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DEV-009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DEV-009">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice"/>
+        <hasManufacturer rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MAN-010"/>
+        <hasModelName>Persona Knee System</hasModelName>
+        <hasUID>(01)07612345001001</hasUID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DEV-015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DEV-015">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice"/>
+        <hasManufacturer rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MAN-013"/>
+        <hasModelName>Hemodialysis Machine 5008S</hasModelName>
+        <hasUID>(01)04547597001015</hasUID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DEV-017 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DEV-017">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice"/>
+        <hasManufacturer rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MAN-005"/>
+        <hasModelName>cobas SARS-CoV-2 RT-PCR Test</hasModelName>
+        <hasUID>(01)04015630001017</hasUID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#DEV-023 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DEV-023">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant"/>
+        <hasManufacturer rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MAN-008"/>
+        <hasModelName>Tivoli II Cochlear Implant</hasModelName>
+        <hasUID>(01)04012099001023</hasUID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#FSCA-001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert"/>
+        <addressesIncident rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#INC-001"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#FSCA-002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Recall"/>
+        <addressesIncident rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#INC-002"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#FSCA-005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection"/>
+        <addressesIncident rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#INC-007"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#FSCA-010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-010">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Recall"/>
+        <addressesIncident rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#INC-012"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#FSCA-015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-015">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection"/>
+        <addressesIncident rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#INC-018"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#INC-001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#INC-001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"/>
+        <detectedRisk rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#RSK-003"/>
+        <involvedDevice rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DEV-001"/>
+        <hasEudamedRef>(01)04015630001017</hasEudamedRef>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#INC-002 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#INC-002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"/>
+        <detectedRisk rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#RSK-009"/>
+        <involvedDevice rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DEV-002"/>
+        <hasEudamedRef>EU-INC-2024-000002</hasEudamedRef>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#INC-007 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#INC-007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"/>
+        <detectedRisk rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#RSK-019"/>
+        <involvedDevice rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DEV-009"/>
+        <hasEudamedRef>EU-INC-2024-000007</hasEudamedRef>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#INC-012 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#INC-012">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"/>
+        <detectedRisk rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#RSK-015"/>
+        <involvedDevice rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DEV-017"/>
+        <hasEudamedRef>EU-INC-2024-000012</hasEudamedRef>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#INC-018 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#INC-018">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"/>
+        <detectedRisk rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#RSK-018"/>
+        <involvedDevice rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DEV-015"/>
+        <hasEudamedRef>EU-INC-2024-000018</hasEudamedRef>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#INC-019 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#INC-019">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident"/>
+        <detectedRisk rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#RSK-001"/>
+        <involvedDevice rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DEV-023"/>
+        <hasEudamedRef>EU-INC-2024-000019</hasEudamedRef>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MAN-001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MAN-005 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MAN-005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MAN-008 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MAN-008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MAN-010 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MAN-010">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#MAN-013 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MAN-013">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RSK-001 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RSK-001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk"/>
+        <hasSeverity>Critical</hasSeverity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RSK-003 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RSK-003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk"/>
+        <hasSeverity>Critical</hasSeverity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RSK-009 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RSK-009">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk"/>
+        <hasSeverity>Critical</hasSeverity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RSK-015 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RSK-015">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk"/>
+        <hasSeverity>Critical</hasSeverity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RSK-018 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RSK-018">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk"/>
+        <hasSeverity>Critical</hasSeverity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/medical-device-safety-ontology#RSK-019 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RSK-019">
+        <rdf:type rdf:resource="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk"/>
+        <hasSeverity>Serious</hasSeverity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Incident"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Risk"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#Recall"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+

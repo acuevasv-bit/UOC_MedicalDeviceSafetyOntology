@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>Medical Device Safety Ontology</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://www.semanticweb.org/medical-device-safety-ontology","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://www.semanticweb.org/medical-device-safety-ontology","name":"Medical Device Safety Ontology", "headline":"Document describing the ontology http://www.semanticweb.org/medical-device-safety-ontology", "dateReleased":"26/04/2026", "author":[{"@type":"Person","name":"Álvaro Cuevas"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>Medical Device Safety Ontology</h1>
+<h2>Release: 26/04/2026</h2>
+
+
+<dl>
+<dt>This version:</dt>
+<dd><a href="1.0">1.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="http://www.semanticweb.org/medical-device-safety-ontology">http://www.semanticweb.org/medical-device-safety-ontology</a></dd>
+<dt>Authors:</dt>
+<dd>Álvaro Cuevas, UOC</dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="http://insertlicenseURIhere.example.org" target="_blank"><img src="https://img.shields.io/badge/License-license%20name%20goes%20here-blue.svg" alt="http://insertlicenseURIhere.example.org" /></a>
+</dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd></dl>
+
+<hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification Draft</span>
+</div>
+</div>     <div id="abstract"><h2>Abstract</h2><span class="markdown">
+This is a placeholder text for the abstract. The abstract should contain a couple of sentences summarizing the ontology and its purpose.</span>
+</div>
+<div id="toc"></div> 
+
+<!--INTRODUCTION SECTION-->
+    <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This is a place holder text for the introduction. The introduction should briefly describe the ontology, its motivation, state of the art and goals.</span>
+<div id="namespacedeclarations">
+<h3 id="ns" class="list">Namespace declarations</h3>
+<div id="ns" align="center">
+<table>
+<caption> <a href="#ns"> Table 1</a>: Namespaces used in the document </caption>
+<tbody>
+<tr><td><b>[Ontology NS Prefix]</b></td><td>&lt;http://www.semanticweb.org/medical-device-safety-ontology/&gt;</td></tr>
+<tr><td><b>medical-device-safety-ontology</b></td><td>&lt;http://www.semanticweb.org/medical-device-safety-ontology#&gt;</td></tr>
+<tr><td><b>owl</b></td><td>&lt;http://www.w3.org/2002/07/owl#&gt;</td></tr>
+<tr><td><b>rdf</b></td><td>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</td></tr>
+<tr><td><b>rdfs</b></td><td>&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</td></tr>
+<tr><td><b>xml</b></td><td>&lt;http://www.w3.org/XML/1998/namespace&gt;</td></tr>
+<tr><td><b>xsd</b></td><td>&lt;http://www.w3.org/2001/XMLSchema#&gt;</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">MedicalDeviceSafetyOmtology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#ActiveDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">
+         <span>Active Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ActiveImplant"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">
+         <span>Active Implant</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ContaminationRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">
+         <span>Contamination Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#CybersecurityRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">
+         <span>Cybersecurity Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DiagnosticRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">
+         <span>Diagnostic Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FSCA"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">
+         <span>F S C A</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ImplantableActiveDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">
+         <span>Implantable Active Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#ImplantableDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">
+         <span>Implantable Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InSituCorrection"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">
+         <span>In Situ Correction</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InVitroDiagnosticDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">
+         <span>In Vitro Diagnostic Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Incident"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">
+         <span>Incident</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InfectionRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">
+         <span>Infection Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InjuryRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">
+         <span>Injury Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#InterferenceRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">
+         <span>Interference Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MalfunctionRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">
+         <span>Malfunction Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Manufacturer"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">
+         <span>Manufacturer</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MaterialRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">
+         <span>Material Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MedicalDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">
+         <span>Medical Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#NearMissIncident"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident">
+         <span>Near Miss Incident</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RadiationRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">
+         <span>Radiation Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Recall"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">
+         <span>Recall</span>
+      </a>
+   </li>
+   <li>
+      <a href="#Risk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">
+         <span>Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SafetyAlert"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">
+         <span>Safety Alert</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SelfTestDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">
+         <span>Self Test Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SeriousIncident"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">
+         <span>Serious Incident</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SingleUseDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">
+         <span>Single Use Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#SoftwareRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">
+         <span>Software Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#UserNotice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice">
+         <span>User Notice</span>
+      </a>
+   </li>
+</ul><h4>Object Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#addressesIncident"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">
+         <span>addresses Incident</span>
+      </a>
+   </li>
+   <li>
+      <a href="#detectedRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">
+         <span>detected Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasAssociatedRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk">
+         <span>has Associated Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasManufacturer"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">
+         <span>has Manufacturer</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasSafetyAction"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction">
+         <span>has Safety Action</span>
+      </a>
+   </li>
+   <li>
+      <a href="#involvedDevice"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">
+         <span>involved Device</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isManufacturerOf"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf">
+         <span>is Manufacturer Of</span>
+      </a>
+   </li>
+   <li>
+      <a href="#isReportedBy"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy">
+         <span>is Reported By</span>
+      </a>
+   </li>
+   <li>
+      <a href="#mitigatesRisk"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk">
+         <span>mitigates Risk</span>
+      </a>
+   </li>
+   <li>
+      <a href="#targetDeviceType"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType">
+         <span>target Device Type</span>
+      </a>
+   </li>
+</ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#hasEudamedRef"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">
+         <span>has Eudamed Ref</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasModelName"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">
+         <span>has Model Name</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasReportDate"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasReportDate">
+         <span>has Report Date</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasSeverity"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">
+         <span>has Severity</span>
+      </a>
+   </li>
+   <li>
+      <a href="#hasUID"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">
+         <span>has U I D</span>
+      </a>
+   </li>
+</ul><h4>Named Individuals</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#DEV-001"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-001">
+         <span>D E V 001</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DEV-002"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-002">
+         <span>D E V 002</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DEV-009"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-009">
+         <span>D E V 009</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DEV-015"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-015">
+         <span>D E V 015</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DEV-017"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-017">
+         <span>D E V 017</span>
+      </a>
+   </li>
+   <li>
+      <a href="#DEV-023"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-023">
+         <span>D E V 023</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FSCA-001"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-001">
+         <span>F S C A 001</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FSCA-002"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-002">
+         <span>F S C A 002</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FSCA-005"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-005">
+         <span>F S C A 005</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FSCA-010"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-010">
+         <span>F S C A 010</span>
+      </a>
+   </li>
+   <li>
+      <a href="#FSCA-015"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-015">
+         <span>F S C A 015</span>
+      </a>
+   </li>
+   <li>
+      <a href="#INC-001"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#INC-001">
+         <span>I N C 001</span>
+      </a>
+   </li>
+   <li>
+      <a href="#INC-002"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#INC-002">
+         <span>I N C 002</span>
+      </a>
+   </li>
+   <li>
+      <a href="#INC-007"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#INC-007">
+         <span>I N C 007</span>
+      </a>
+   </li>
+   <li>
+      <a href="#INC-012"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#INC-012">
+         <span>I N C 012</span>
+      </a>
+   </li>
+   <li>
+      <a href="#INC-018"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#INC-018">
+         <span>I N C 018</span>
+      </a>
+   </li>
+   <li>
+      <a href="#INC-019"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#INC-019">
+         <span>I N C 019</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MAN-001"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001">
+         <span>M A N 001</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MAN-005"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-005">
+         <span>M A N 005</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MAN-008"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-008">
+         <span>M A N 008</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MAN-010"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-010">
+         <span>M A N 010</span>
+      </a>
+   </li>
+   <li>
+      <a href="#MAN-013"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-013">
+         <span>M A N 013</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RSK-001"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-001">
+         <span>R S K 001</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RSK-003"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-003">
+         <span>R S K 003</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RSK-009"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-009">
+         <span>R S K 009</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RSK-015"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-015">
+         <span>R S K 015</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RSK-018"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-018">
+         <span>R S K 018</span>
+      </a>
+   </li>
+   <li>
+      <a href="#RSK-019"
+         title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-019">
+         <span>R S K 019</span>
+      </a>
+   </li>
+</ul><iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">MedicalDeviceSafetyOmtology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">This ontology seeks to capture knowledge about the safety of medical devices, relating it between manufacturers, risks detected, incidents that occurred and the actions taken to correct them.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for MedicalDeviceSafetyOmtology classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by MedicalDeviceSafetyOmtology.
+<div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice"> <span>Active Device</span> </a></li>
+  <li><a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant"> <span>Active Implant</span> </a></li>
+  <li><a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk"> <span>Contamination Risk</span> </a></li>
+  <li><a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk"> <span>Cybersecurity Risk</span> </a></li>
+  <li><a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk"> <span>Diagnostic Risk</span> </a></li>
+  <li><a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA"> <span>F S C A</span> </a></li>
+  <li><a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice"> <span>Implantable Active Device</span> </a></li>
+  <li><a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice"> <span>Implantable Device</span> </a></li>
+  <li><a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection"> <span>In Situ Correction</span> </a></li>
+  <li><a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice"> <span>In Vitro Diagnostic Device</span> </a></li>
+  <li><a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident"> <span>Incident</span> </a></li>
+  <li><a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk"> <span>Infection Risk</span> </a></li>
+  <li><a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk"> <span>Injury Risk</span> </a></li>
+  <li><a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk"> <span>Interference Risk</span> </a></li>
+  <li><a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk"> <span>Malfunction Risk</span> </a></li>
+  <li><a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer"> <span>Manufacturer</span> </a></li>
+  <li><a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk"> <span>Material Risk</span> </a></li>
+  <li><a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice"> <span>Medical Device</span> </a></li>
+  <li><a href="#NearMissIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident"> <span>Near Miss Incident</span> </a></li>
+  <li><a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk"> <span>Radiation Risk</span> </a></li>
+  <li><a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall"> <span>Recall</span> </a></li>
+  <li><a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk"> <span>Risk</span> </a></li>
+  <li><a href="#SafetyAlert" title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert"> <span>Safety Alert</span> </a></li>
+  <li><a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice"> <span>Self Test Device</span> </a></li>
+  <li><a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident"> <span>Serious Incident</span> </a></li>
+  <li><a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice"> <span>Single Use Device</span> </a></li>
+  <li><a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk"> <span>Software Risk</span> </a></li>
+  <li><a href="#UserNotice" title="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice"> <span>User Notice</span> </a></li>
+ </ul>
+ <div class="entity" id="ActiveDevice">
+  <h3>Active Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents a medical device whose operation depends on a source of electrical energy or other power (excluding direct human or gravity force), including software as a medical device.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#DEV-015" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-015">D E V 015</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ActiveImplant">
+  <h3>Active Implant<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant</p>
+  <div class="comment">
+   <span class="markdown">Represents a surgically placed medical device that incorporates electrical, mechanical, or electronic components (e.g., pacemaker, neurostimulator) and requires external or internal power to operate.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#DEV-002" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-002">D E V 002</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#DEV-023" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-023">D E V 023</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ContaminationRisk">
+  <h3>Contamination Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for chemical, biological, or particulate contamination of a device or its components, affecting safety or performance.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="CybersecurityRisk">
+  <h3>Cybersecurity Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for unauthorized access, data breach, malware, or malicious manipulation of a connected medical device’s software or data.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#RSK-018" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-018">R S K 018</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DiagnosticRisk">
+  <h3>Diagnostic Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for incorrect, delayed, or missed diagnosis due to device inaccuracy, misinterpretation of results, or operator error.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#RSK-015" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-015">R S K 015</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FSCA">
+  <h3>F S C A<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#FSCA</p>
+  <div class="comment">
+   <span class="markdown">Represents a predefined class of field actions taken by a manufacturer to reduce or eliminate safety risks associated with a medical device, including recall, software patch, hardware modification, or user notification.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">In Situ Correction</a> <sup class="type-c" title="class">c</sup>, <a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">Recall</a> <sup class="type-c" title="class">c</sup>, <a href="#SafetyAlert" title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">Safety Alert</a> <sup class="type-c" title="class">c</sup>, <a href="#UserNotice" title="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice">User Notice</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup>, <a href="#mitigatesRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk">mitigates Risk</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasSafetyAction" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction">has Safety Action</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>, <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>, <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>, <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ImplantableActiveDevice">
+  <h3>Implantable Active Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents a medical device intended to be fully or partially introduced into the human body, where it relies on electrical energy or power source (not gravity or manual force) to perform its intended function.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#DEV-001" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-001">D E V 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ImplantableDevice">
+  <h3>Implantable Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents any medical device intended to be placed inside the human body for more than 30 days, either passively or actively, and not intended to be removed after use.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#DEV-009" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-009">D E V 009</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InSituCorrection">
+  <h3>In Situ Correction<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection</p>
+  <div class="comment">
+   <span class="markdown">Describes a corrective action performed directly on a medical device.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#FSCA-005" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-005">F S C A 005</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#FSCA-015" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-015">F S C A 015</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">Recall</a> <sup class="type-c" title="class">c</sup>, <a href="#SafetyAlert" title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">Safety Alert</a> <sup class="type-c" title="class">c</sup>, <a href="#UserNotice" title="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice">User Notice</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InVitroDiagnosticDevice">
+  <h3>In Vitro Diagnostic Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents a medical device, reagent, or system intended for the examination of specimens derived from the human body (e.g., blood, tissue) to provide information for diagnosis, monitoring, or screening, outside the living body.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#DEV-017" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-017">D E V 017</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Incident">
+  <h3>Incident<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#Incident</p>
+  <div class="comment">
+   <span class="markdown">Represents any event, deviation, or anomaly associated with the use of a medical device or clinical process that has the potential to affect patient safety, regardless of whether harm actually occurred.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#NearMissIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident">Near Miss Incident</a> <sup class="type-c" title="class">c</sup>, <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasReportDate" title="http://www.semanticweb.org/medical-device-safety-ontology#hasReportDate">has Report Date</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasSafetyAction" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction">has Safety Action</a> <sup class="type-op" title="object property">op</sup>, <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup>, <a href="#isReportedBy" title="http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy">is Reported By</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>, <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>, <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>, <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InfectionRisk">
+  <h3>Infection Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for microbial or viral contamination leading to infection, associated with reusable or single-use devices.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InjuryRisk">
+  <h3>Injury Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the likelihood and expected severity of physical harm to a patient, user, or bystander resulting from device use or failure.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#RSK-003" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-003">R S K 003</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InterferenceRisk">
+  <h3>Interference Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for electromagnetic or physical interaction between devices or external sources to disrupt normal device operation.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MalfunctionRisk">
+  <h3>Malfunction Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the probability and potential severity of a device failing to perform as intended, including degraded performance, intermittent operation, or complete failure.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#RSK-001" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-001">R S K 001</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#RSK-009" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-009">R S K 009</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Manufacturer">
+  <h3>Manufacturer<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer</p>
+  <div class="comment">
+   <span class="markdown">Represents the legal entity responsible for the design, production, labeling, and post-market surveillance of a medical device, including obligations for reporting incidents and initiating corrective actions.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#isManufacturerOf" title="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf">is Manufacturer Of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup>, <a href="#isReportedBy" title="http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy">is Reported By</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#MAN-001" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001">M A N 001</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MAN-005" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-005">M A N 005</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MAN-008" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-008">M A N 008</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MAN-010" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-010">M A N 010</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MAN-013" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-013">M A N 013</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>, <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>, <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>, <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MaterialRisk">
+  <h3>Material Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for adverse reactions, toxicity, degradation, or mechanical failure due to materials used in device construction (e.g., latex, leachables, implant alloys).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#RSK-019" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-019">R S K 019</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MedicalDevice">
+  <h3>Medical Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents any instrument, apparatus, implant, software, or similar article intended for medical purposes, used for diagnosis, prevention, monitoring, treatment, or alleviation of disease or injury, and which does not achieve its primary intended action by pharmacological means.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasAssociatedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk">has Associated Risk</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup>, <a href="#isManufacturerOf" title="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf">is Manufacturer Of</a> <sup class="type-op" title="object property">op</sup>, <a href="#targetDeviceType" title="http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType">target Device Type</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>, <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>, <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>, <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NearMissIncident">
+  <h3>Near Miss Incident<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident</p>
+  <div class="comment">
+   <span class="markdown">Describes a situation where an error or device malfunction occurred but was detected and corrected before reaching the patient, resulting in no actual harm.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#INC-019" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-019">I N C 019</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RadiationRisk">
+  <h3>Radiation Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for unintended or excessive ionizing or non-ionizing radiation exposure from diagnostic or therapeutic devices.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Recall">
+  <h3>Recall<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#Recall</p>
+  <div class="comment">
+   <span class="markdown">Indicates the formal removal or return of a medical product due to safety concerns or regulatory non-compliance.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#FSCA-002" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-002">F S C A 002</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#FSCA-010" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-010">F S C A 010</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">In Situ Correction</a> <sup class="type-c" title="class">c</sup>, <a href="#SafetyAlert" title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">Safety Alert</a> <sup class="type-c" title="class">c</sup>, <a href="#UserNotice" title="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice">User Notice</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Risk">
+  <h3>Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#Risk</p>
+  <div class="comment">
+   <span class="markdown">Represents the combination of the probability of occurrence of a hazard-related harm and the severity of that harm, associated with the use of a medical device or clinical procedure.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#SoftwareRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk">Software Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#targetDeviceType" title="http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType">target Device Type</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasAssociatedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk">has Associated Risk</a> <sup class="type-op" title="object property">op</sup>, <a href="#mitigatesRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk">mitigates Risk</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>, <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>, <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>, <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SafetyAlert">
+  <h3>Safety Alert<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert</p>
+  <div class="comment">
+   <span class="markdown">Represents a critical notification about a potential or confirmed hazard associated with a medical device or clinical procedure.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#FSCA-001" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-001">F S C A 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">In Situ Correction</a> <sup class="type-c" title="class">c</sup>, <a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">Recall</a> <sup class="type-c" title="class">c</sup>, <a href="#UserNotice" title="http://www.semanticweb.org/medical-device-safety-ontology#UserNotice">User Notice</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SelfTestDevice">
+  <h3>Self Test Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents an in vitro diagnostic device intended for use by laypersons at home or in non-laboratory settings, without professional supervision, for direct personal health decisions.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleUseDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice">Single Use Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SeriousIncident">
+  <h3>Serious Incident<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident</p>
+  <div class="comment">
+   <span class="markdown">Represents an event involving a medical device that directly led or could have led to death, serious deterioration in health, or life-threatening intervention, requiring mandatory reporting.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has members
+   </dt>
+   <dd>
+    <a href="#INC-001" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-001">I N C 001</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#INC-002" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-002">I N C 002</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#INC-007" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-007">I N C 007</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#INC-012" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-012">I N C 012</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#INC-018" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-018">I N C 018</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#NearMissIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident">Near Miss Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SingleUseDevice">
+  <h3>Single Use Device<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#SingleUseDevice</p>
+  <div class="comment">
+   <span class="markdown">Represents a medical device intended for use on a single patient during a single procedure and then discarded, without reprocessing or reuse.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>, <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>, <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>, <a href="#SelfTestDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#SelfTestDevice">Self Test Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="SoftwareRisk">
+  <h3>Software Risk<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#SoftwareRisk</p>
+  <div class="comment">
+   <span class="markdown">Represents the potential for software defects (e.g., logic errors, data corruption, user interface failures) to cause device malfunction or patient harm.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ContaminationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#ContaminationRisk">Contamination Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InfectionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InfectionRisk">Infection Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#InterferenceRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InterferenceRisk">Interference Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>, <a href="#RadiationRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#RadiationRisk">Radiation Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="UserNotice">
+  <h3>User Notice<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#UserNotice</p>
+  <div class="comment">
+   <span class="markdown">Refers to a documented communication issued to end users about safety risks or usage updates.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">In Situ Correction</a> <sup class="type-c" title="class">c</sup>, <a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">Recall</a> <sup class="type-c" title="class">c</sup>, <a href="#SafetyAlert" title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">Safety Alert</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident"> <span>addresses Incident</span> </a></li>
+  <li><a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk"> <span>detected Risk</span> </a></li>
+  <li><a href="#hasAssociatedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk"> <span>has Associated Risk</span> </a></li>
+  <li><a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer"> <span>has Manufacturer</span> </a></li>
+  <li><a href="#hasSafetyAction" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction"> <span>has Safety Action</span> </a></li>
+  <li><a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice"> <span>involved Device</span> </a></li>
+  <li><a href="#isManufacturerOf" title="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf"> <span>is Manufacturer Of</span> </a></li>
+  <li><a href="#isReportedBy" title="http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy"> <span>is Reported By</span> </a></li>
+  <li><a href="#mitigatesRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk"> <span>mitigates Risk</span> </a></li>
+  <li><a href="#targetDeviceType" title="http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType"> <span>target Device Type</span> </a></li>
+ </ul>
+ <div class="entity" id="addressesIncident">
+  <h3>addresses Incident<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident</p>
+  <div class="comment">
+   <span class="markdown">Connects a field safety corrective action to the specific incident that triggered the safety intervention.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasSafetyAction" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction">has Safety Action</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="detectedRisk">
+  <h3>detected Risk<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk</p>
+  <div class="comment">
+   <span class="markdown">Links an incident to the specific hazard or risk identified during the event analysis.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasAssociatedRisk">
+  <h3>has Associated Risk<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasAssociatedRisk</p>
+  <div class="comment">
+   <span class="markdown">Links a device to specific risks that are known to be associated with its intended purpose or design.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasManufacturer">
+  <h3>has Manufacturer<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer</p>
+  <div class="comment">
+   <span class="markdown">Links a medical device to its legal organization responsible for its design and manufacturing.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isManufacturerOf" title="http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf">is Manufacturer Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSafetyAction">
+  <h3>has Safety Action<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasSafetyAction</p>
+  <div class="comment">
+   <span class="markdown">Indicates the corrective or preventive safety action taken as a response to a device incident.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="involvedDevice">
+  <h3>involved Device<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice</p>
+  <div class="comment">
+   <span class="markdown">Identifies the specific medical device associated with a reported safety incident.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isManufacturerOf">
+  <h3>is Manufacturer Of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#isManufacturerOf</p>
+  <div class="comment">
+   <span class="markdown">Relates a manufacturing organization to the specific medical devices it produces.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isReportedBy">
+  <h3>is Reported By<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#isReportedBy</p>
+  <div class="comment">
+   <span class="markdown">Connects an incident report to the manufacturer that officially notified the competent authority.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mitigatesRisk">
+  <h3>mitigates Risk<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#mitigatesRisk</p>
+  <div class="comment">
+   <span class="markdown">Describes the relationship where a safety action aims to eliminate or reduce the impact of a specific risk.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#FSCA" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA">F S C A</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has sub-property chains
+    </dt>
+    <dd>
+     <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup> <span class="logic">o</span> <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="targetDeviceType">
+  <h3>target Device Type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#targetDeviceType</p>
+  <div class="comment">
+   <span class="markdown">Relates a potential risk to the category of medical devices it typically affects (e.g., active implants).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef"> <span>has Eudamed Ref</span> </a></li>
+  <li><a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName"> <span>has Model Name</span> </a></li>
+  <li><a href="#hasReportDate" title="http://www.semanticweb.org/medical-device-safety-ontology#hasReportDate"> <span>has Report Date</span> </a></li>
+  <li><a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity"> <span>has Severity</span> </a></li>
+  <li><a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID"> <span>has U I D</span> </a></li>
+ </ul>
+ <div class="entity" id="hasEudamedRef">
+  <h3>has Eudamed Ref<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef</p>
+  <div class="comment">
+   <span class="markdown">Contains the official reference code provided by the EUDAMED database for incidents or safety actions.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasModelName">
+  <h3>has Model Name<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasModelName</p>
+  <div class="comment">
+   <span class="markdown">The commercial or brand name used by the manufacturer to identify the specific device model.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasReportDate">
+  <h3>has Report Date<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasReportDate</p>
+  <div class="comment">
+   <span class="markdown">Records the calendar date when the incident was officially reported to the regulatory system.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Incident" title="http://www.semanticweb.org/medical-device-safety-ontology#Incident">Incident</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSeverity">
+  <h3>has Severity<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity</p>
+  <div class="comment">
+   <span class="markdown">Captures the level of impact or harm associated with a specific risk (e.g., Critical, Serious, Moderate).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Risk" title="http://www.semanticweb.org/medical-device-safety-ontology#Risk">Risk</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUID">
+  <h3>has U I D<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#hasUID</p>
+  <div class="comment">
+   <span class="markdown">Stores the Unique Device Identifier (UDI-DI) for precise identification and traceability in the supply chain.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#MedicalDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#MedicalDevice">Medical Device</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#DEV-001" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-001"> <span>D E V 001</span> </a></li>
+  <li><a href="#DEV-002" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-002"> <span>D E V 002</span> </a></li>
+  <li><a href="#DEV-009" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-009"> <span>D E V 009</span> </a></li>
+  <li><a href="#DEV-015" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-015"> <span>D E V 015</span> </a></li>
+  <li><a href="#DEV-017" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-017"> <span>D E V 017</span> </a></li>
+  <li><a href="#DEV-023" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-023"> <span>D E V 023</span> </a></li>
+  <li><a href="#FSCA-001" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-001"> <span>F S C A 001</span> </a></li>
+  <li><a href="#FSCA-002" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-002"> <span>F S C A 002</span> </a></li>
+  <li><a href="#FSCA-005" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-005"> <span>F S C A 005</span> </a></li>
+  <li><a href="#FSCA-010" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-010"> <span>F S C A 010</span> </a></li>
+  <li><a href="#FSCA-015" title="http://www.semanticweb.org/medical-device-safety-ontology#FSCA-015"> <span>F S C A 015</span> </a></li>
+  <li><a href="#INC-001" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-001"> <span>I N C 001</span> </a></li>
+  <li><a href="#INC-002" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-002"> <span>I N C 002</span> </a></li>
+  <li><a href="#INC-007" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-007"> <span>I N C 007</span> </a></li>
+  <li><a href="#INC-012" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-012"> <span>I N C 012</span> </a></li>
+  <li><a href="#INC-018" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-018"> <span>I N C 018</span> </a></li>
+  <li><a href="#INC-019" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-019"> <span>I N C 019</span> </a></li>
+  <li><a href="#MAN-001" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001"> <span>M A N 001</span> </a></li>
+  <li><a href="#MAN-005" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-005"> <span>M A N 005</span> </a></li>
+  <li><a href="#MAN-008" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-008"> <span>M A N 008</span> </a></li>
+  <li><a href="#MAN-010" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-010"> <span>M A N 010</span> </a></li>
+  <li><a href="#MAN-013" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-013"> <span>M A N 013</span> </a></li>
+  <li><a href="#RSK-001" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-001"> <span>R S K 001</span> </a></li>
+  <li><a href="#RSK-003" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-003"> <span>R S K 003</span> </a></li>
+  <li><a href="#RSK-009" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-009"> <span>R S K 009</span> </a></li>
+  <li><a href="#RSK-015" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-015"> <span>R S K 015</span> </a></li>
+  <li><a href="#RSK-018" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-018"> <span>R S K 018</span> </a></li>
+  <li><a href="#RSK-019" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-019"> <span>R S K 019</span> </a></li>
+ </ul>
+ <div class="entity" id="DEV-001">
+  <h3>D E V 001<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DEV-001</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ImplantableActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableActiveDevice">Implantable Active Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup> <a href="#MAN-001" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001">M A N 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"HeartMate 3 LVAD"</span>
+   </dd>
+   <dd>
+    <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)00380740009095"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DEV-002">
+  <h3>D E V 002<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DEV-002</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup> <a href="#MAN-001" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-001">M A N 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Micra AV Transcatheter Pacing System"</span>
+   </dd>
+   <dd>
+    <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)00380740009112"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DEV-009">
+  <h3>D E V 009<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DEV-009</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ImplantableDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ImplantableDevice">Implantable Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup> <a href="#MAN-010" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-010">M A N 010</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Persona Knee System"</span>
+   </dd>
+   <dd>
+    <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)07612345001001"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DEV-015">
+  <h3>D E V 015<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DEV-015</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ActiveDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveDevice">Active Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup> <a href="#MAN-013" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-013">M A N 013</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Hemodialysis Machine 5008S"</span>
+   </dd>
+   <dd>
+    <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)04547597001015"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DEV-017">
+  <h3>D E V 017<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DEV-017</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InVitroDiagnosticDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#InVitroDiagnosticDevice">In Vitro Diagnostic Device</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup> <a href="#MAN-005" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-005">M A N 005</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"cobas SARS-CoV-2 RT-PCR Test"</span>
+   </dd>
+   <dd>
+    <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)04015630001017"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DEV-023">
+  <h3>D E V 023<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#DEV-023</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ActiveImplant" title="http://www.semanticweb.org/medical-device-safety-ontology#ActiveImplant">Active Implant</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasManufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#hasManufacturer">has Manufacturer</a> <sup class="type-op" title="object property">op</sup> <a href="#MAN-008" title="http://www.semanticweb.org/medical-device-safety-ontology#MAN-008">M A N 008</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasModelName" title="http://www.semanticweb.org/medical-device-safety-ontology#hasModelName">has Model Name</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Tivoli II Cochlear Implant"</span>
+   </dd>
+   <dd>
+    <a href="#hasUID" title="http://www.semanticweb.org/medical-device-safety-ontology#hasUID">has U I D</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)04012099001023"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FSCA-001">
+  <h3>F S C A 001<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#FSCA-001</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#SafetyAlert" title="http://www.semanticweb.org/medical-device-safety-ontology#SafetyAlert">Safety Alert</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup> <a href="#INC-001" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-001">I N C 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FSCA-002">
+  <h3>F S C A 002<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#FSCA-002</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">Recall</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup> <a href="#INC-002" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-002">I N C 002</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FSCA-005">
+  <h3>F S C A 005<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#FSCA-005</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">In Situ Correction</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup> <a href="#INC-007" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-007">I N C 007</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FSCA-010">
+  <h3>F S C A 010<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#FSCA-010</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Recall" title="http://www.semanticweb.org/medical-device-safety-ontology#Recall">Recall</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup> <a href="#INC-012" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-012">I N C 012</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="FSCA-015">
+  <h3>F S C A 015<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#FSCA-015</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InSituCorrection" title="http://www.semanticweb.org/medical-device-safety-ontology#InSituCorrection">In Situ Correction</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#addressesIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#addressesIncident">addresses Incident</a> <sup class="type-op" title="object property">op</sup> <a href="#INC-018" title="http://www.semanticweb.org/medical-device-safety-ontology#INC-018">I N C 018</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="INC-001">
+  <h3>I N C 001<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#INC-001</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup> <a href="#RSK-003" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-003">R S K 003</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup> <a href="#DEV-001" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-001">D E V 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"(01)04015630001017"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="INC-002">
+  <h3>I N C 002<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#INC-002</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup> <a href="#RSK-009" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-009">R S K 009</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup> <a href="#DEV-002" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-002">D E V 002</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"EU-INC-2024-000002"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="INC-007">
+  <h3>I N C 007<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#INC-007</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup> <a href="#RSK-019" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-019">R S K 019</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup> <a href="#DEV-009" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-009">D E V 009</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"EU-INC-2024-000007"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="INC-012">
+  <h3>I N C 012<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#INC-012</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup> <a href="#RSK-015" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-015">R S K 015</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup> <a href="#DEV-017" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-017">D E V 017</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"EU-INC-2024-000012"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="INC-018">
+  <h3>I N C 018<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#INC-018</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#SeriousIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#SeriousIncident">Serious Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup> <a href="#RSK-018" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-018">R S K 018</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup> <a href="#DEV-015" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-015">D E V 015</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"EU-INC-2024-000018"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="INC-019">
+  <h3>I N C 019<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#INC-019</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#NearMissIncident" title="http://www.semanticweb.org/medical-device-safety-ontology#NearMissIncident">Near Miss Incident</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#detectedRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#detectedRisk">detected Risk</a> <sup class="type-op" title="object property">op</sup> <a href="#RSK-001" title="http://www.semanticweb.org/medical-device-safety-ontology#RSK-001">R S K 001</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#involvedDevice" title="http://www.semanticweb.org/medical-device-safety-ontology#involvedDevice">involved Device</a> <sup class="type-op" title="object property">op</sup> <a href="#DEV-023" title="http://www.semanticweb.org/medical-device-safety-ontology#DEV-023">D E V 023</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasEudamedRef" title="http://www.semanticweb.org/medical-device-safety-ontology#hasEudamedRef">has Eudamed Ref</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"EU-INC-2024-000019"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MAN-001">
+  <h3>M A N 001<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MAN-001</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MAN-005">
+  <h3>M A N 005<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MAN-005</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MAN-008">
+  <h3>M A N 008<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MAN-008</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MAN-010">
+  <h3>M A N 010<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MAN-010</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="MAN-013">
+  <h3>M A N 013<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#MAN-013</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Manufacturer" title="http://www.semanticweb.org/medical-device-safety-ontology#Manufacturer">Manufacturer</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RSK-001">
+  <h3>R S K 001<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RSK-001</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Critical"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RSK-003">
+  <h3>R S K 003<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RSK-003</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#InjuryRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#InjuryRisk">Injury Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Critical"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RSK-009">
+  <h3>R S K 009<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RSK-009</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#MalfunctionRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MalfunctionRisk">Malfunction Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Critical"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RSK-015">
+  <h3>R S K 015<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RSK-015</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DiagnosticRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#DiagnosticRisk">Diagnostic Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Critical"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RSK-018">
+  <h3>R S K 018<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RSK-018</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#CybersecurityRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#CybersecurityRisk">Cybersecurity Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Critical"</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RSK-019">
+  <h3>R S K 019<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.semanticweb.org/medical-device-safety-ontology#RSK-019</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#MaterialRisk" title="http://www.semanticweb.org/medical-device-safety-ontology#MaterialRisk">Material Risk</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasSeverity" title="http://www.semanticweb.org/medical-device-safety-ontology#hasSeverity">has Severity</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"Serious"</span>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+    
+
+<!--REFERENCES SECTION-->
+  <div id="references">
+<h2 id="ref" class="list">References <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+Add your references here. It is recommended to have them as a list.</span>
+
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>
